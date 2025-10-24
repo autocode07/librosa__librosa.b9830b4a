@@ -240,7 +240,7 @@ class NoteFormatter(Formatter):
         )
 
 
-class SvaraFormatter(Formatter):
+class SvaraFormatter():
     """Ticker formatter for Svara
 
     Parameters
