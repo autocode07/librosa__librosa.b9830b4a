@@ -66,7 +66,7 @@ __all__ = [
 ]
 
 
-class TimeFormatter(Formatter):
+class TimeFormatter():
     """A tick formatter for time axes.
 
     Automatically switches between seconds, minutes:seconds,
