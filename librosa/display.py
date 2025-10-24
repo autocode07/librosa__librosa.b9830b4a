@@ -124,14 +124,6 @@ class TimeFormatter(Formatter):
     >>> ax.set(xlabel='Lag')
     """
 
-    def __init__(self, lag=False, unit=None):
-
-        if unit not in ["s", "ms", None]:
-            raise ParameterError("Unknown time unit: {}".format(unit))
-
-        self.unit = unit
-        self.lag = lag
-
     def __call__(self, x, pos=None):
         """Return the time format as pos"""
 
