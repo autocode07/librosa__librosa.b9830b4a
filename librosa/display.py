@@ -304,31 +304,6 @@ class SvaraFormatter(Formatter):
         self.mela = mela
         self.unicode = unicode
 
-    def __call__(self, x, pos=None):
-
-        if x <= 0:
-            return ""
-
-        # Only use cent precision if our vspan is less than an octave
-        vmin, vmax = self.axis.get_view_interval()
-
-        if not self.major and vmax > 4 * max(1, vmin):
-            return ""
-
-        if self.mela is None:
-            return core.hz_to_svara_h(
-                x, Sa=self.Sa, octave=self.octave, abbr=self.abbr, unicode=self.unicode
-            )
-        else:
-            return core.hz_to_svara_c(
-                x,
-                Sa=self.Sa,
-                mela=self.mela,
-                octave=self.octave,
-                abbr=self.abbr,
-                unicode=self.unicode,
-            )
-
 
 class LogHzFormatter(Formatter):
     """Ticker formatter for logarithmic frequency
