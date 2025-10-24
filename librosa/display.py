@@ -288,22 +288,6 @@ class SvaraFormatter(Formatter):
     >>> ax[1].set(ylabel='Note')
     """
 
-    def __init__(
-        self, Sa, octave=True, major=True, abbr=False, mela=None, unicode=True
-    ):
-
-        if Sa is None:
-            raise ParameterError(
-                "Sa frequency is required for svara display formatting"
-            )
-
-        self.Sa = Sa
-        self.octave = octave
-        self.major = major
-        self.abbr = abbr
-        self.mela = mela
-        self.unicode = unicode
-
     def __call__(self, x, pos=None):
 
         if x <= 0:
@@ -328,6 +312,22 @@ class SvaraFormatter(Formatter):
                 abbr=self.abbr,
                 unicode=self.unicode,
             )
+
+    def __init__(
+        self, Sa, octave=True, major=True, abbr=False, mela=None, unicode=True
+    ):
+
+        if Sa is None:
+            raise ParameterError(
+                "Sa frequency is required for svara display formatting"
+            )
+
+        self.Sa = Sa
+        self.octave = octave
+        self.major = major
+        self.abbr = abbr
+        self.mela = mela
+        self.unicode = unicode
 
 
 class LogHzFormatter(Formatter):
